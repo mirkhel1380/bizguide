@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mirkhel1380.github.io/bizguide/sitemap.xml
