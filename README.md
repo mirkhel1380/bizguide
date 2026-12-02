@@ -8,7 +8,7 @@ Run `python3 scripts/build.py`. GitHub Pages serves the `docs` directory. The st
 
 ## Features
 
-35 static pages, six state guides, six original articles, responsive dropdown navigation, theme preference, state finder, article filters, optional local checklist persistence, text download, print styling, and an email-draft preview addressed to contact@bizguide.website. No message is automatically sent. No backend, account, payment collection, document upload or database.
+41 static pages, six state guides, six original articles, six dedicated guides for EINs, banking preparation, international owners, corporations, nonprofits, and tax/compliance planning, responsive dropdown navigation, theme preference, state finder, article filters, optional local checklist persistence, text download, print styling, and an email-draft preview addressed to contact@bizguide.website. No message is automatically sent. No backend, account, payment collection, document upload or database.
 
 ## Provider and affiliate status
 
