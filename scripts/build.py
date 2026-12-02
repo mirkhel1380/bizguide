@@ -5,7 +5,7 @@ from html import escape as esc
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from content import PAGES,STATES,ARTICLES,SOURCES,CHECKLIST,REVIEWED,FAQ
 ROOT=Path(__file__).resolve().parents[1];DOCS=ROOT/'docs'
-BASE='https://mirkhel1380.github.io/bizguide/'
+BASE='https://bizguide.website/'
 GOOGLE_SITE_VERIFICATION='qxY9H_jC7L98uMvl3zxyxOJbgaysKQdRFEgZm9TDEZM'
 VERSION=hashlib.sha256(((DOCS/'styles.css').read_text()+(DOCS/'app.js').read_text()).encode()).hexdigest()[:12]
 def icon(key):
