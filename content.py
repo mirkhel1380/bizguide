@@ -12,13 +12,13 @@ SOURCES={
  'rai-formation':('Registered Agents Inc: business formation','https://www.registeredagentsinc.com/business-formation/'),
  'rai-agent':('Registered Agents Inc: registered agent services','https://www.registeredagentsinc.com/registered-agent/'),
  'rai-terms':('Registered Agents Inc: client agreement','https://www.registeredagentsinc.com/client-agreement/'),
- 'wy':('Wyoming Secretary of State: business resources','https://sos.wyo.gov/Business/Business.aspx'),
+ 'wy':('Wyoming Secretary of State: business resources','https://sos.wyo.gov/Business/Default.aspx'),
  'wy-report':('Wyoming Secretary of State: annual report','https://wyobiz.wyo.gov/Business/AnnualReport.aspx'),
  'de':('Delaware Division of Corporations: form a business','https://corp.delaware.gov/howtoform/'),
  'de-agent':('Delaware Division of Corporations: registered agent FAQs','https://corp.delaware.gov/faqs-regarding-registered-agents/'),
  'fl':('Florida Division of Corporations: start a business','https://dos.fl.gov/sunbiz/start-business/'),
- 'tx':('Texas Secretary of State: registered agent FAQs','https://www.sos.state.tx.us/corp/registeredagentfaqs.shtml'),
- 'tx-forms':('Texas Secretary of State: LLC formation instructions','https://www.sos.state.tx.us/corp/forms/205_boc.pdf'),
+ 'tx':('Texas Secretary of State: registered agent and entity record updates','https://www.sos.texas.gov/business/update-a-business-entity-record'),
+ 'tx-forms':('Texas Secretary of State: starting a Texas business','https://www.sos.texas.gov/business/start-a-texas-business'),
  'ca':('California Secretary of State: business entity FAQs','https://www.sos.ca.gov/business-programs/business-entities/faqs'),
  'ca-statement':('California Secretary of State: statements of information','https://www.sos.ca.gov/business-programs/business-entities/statements'),
  'ny':('New York Department of State: forming an LLC','https://dos.ny.gov/forming-limited-liability-company-new-york'),
@@ -131,7 +131,7 @@ STATES={
  'wyoming':('Wyoming','wy',['wy','wy-report'], 'Wyoming’s annual report tool directs businesses to check their entity record for the applicable due date. For many entities, the report is tied to the anniversary month. Use the current official record and instructions rather than a generic reminder.'),
  'delaware':('Delaware','de',['de','de-agent'],'Delaware’s formation guide separates registered agent arrangements, formation documents, and continuing state requirements. Its LLC obligations differ from the corporation annual-report workflow, so choose the instructions for the actual entity type.'),
  'florida':('Florida','fl',['fl'],'Sunbiz is the Florida Division of Corporations resource for formation information and entity records. Start with the appropriate entity type, then review the current filing instructions and ongoing reporting information before placing a service order.'),
- 'texas':('Texas','tx',['tx','tx-forms'],'Texas requires a registered agent’s consent to serve. The official LLC instructions also explain the registered office requirement. An entity may not appoint itself as its own registered agent; check who is eligible before naming a person or service.'),
+ 'texas':('Texas','tx',['tx','tx-forms'],'Texas’s business-start guidance describes an agent receiving legal papers and official notices at a Texas street address. The registered office cannot be a P.O. Box or mailbox service. Confirm the agent and registered office details before filing.'),
  'california':('California','ca',['ca','ca-statement'],'California publishes entity filing information and a separate Statement of Information workflow. The Secretary of State notes that user access is required for online statement filings. State tax requirements are a separate topic to investigate with the responsible authority.'),
  'new-york':('New York','ny',['ny'],'New York’s LLC guide includes publication and a Certificate of Publication requirement, with a 120-day period described in its instructions. Review the county-related steps as well as the formation filing, and include them in your planning and budget.'),
 }
@@ -199,7 +199,7 @@ add('editorial-policy','How we research and explain.','Useful guidance should ma
  ('Keep commercial links understandable','Affiliate relationships, when present, are disclosed in context and in the disclosure policy. A fee or commission does not turn the publisher into the provider or the filing authority. Only approved, properly formatted links may be introduced.')],category='Our approach')
 add('disclosure','Provider links and affiliate disclosure.','Understand our role before following a provider link.',[
  ('Current relationship status','This edition does not claim an approved affiliate relationship with Registered Agents Inc. Links to the provider’s information pages are ordinary, untracked reference links. We do not receive a tracked referral commission through these links.'),
- ('If affiliate links are added','After written program acceptance and receipt of approved tracking links and assets, relevant links may be marked “Affiliate link” nearby. We may receive a commission for an eligible purchase through a labeled link. We will update this policy and display the affiliate identification required by the program.'),
+ ('If affiliate links are added','After written program acceptance and receipt of approved tracking links and assets, any affiliate links will be clearly identified nearby, together with a commission disclosure. We may receive a commission for an eligible purchase through a labeled link. We will update this policy and display the affiliate identification required by the program.'),
  ('A provider order remains a provider order','A link takes you to a separate website with its own pricing, service agreement, privacy policy, and customer support. BizGuide does not accept formation payments or make commitments on behalf of Registered Agents Inc.'),
  ('Editorial independence and accuracy','We describe services using the provider’s published information and identify details readers should confirm before ordering. We do not imply official endorsement or invent special discounts, guaranteed filing results, or customer testimonials.'),
  ('Questions about a link','Contact contact@bizguide.website with the page and link in question. Do not send provider passwords, payment details, tax numbers, or identification documents.')],category='Transparency')
@@ -233,3 +233,11 @@ add('sources','Start with the source.','Primary information behind the guides, t
  ('Use the current instructions','Open the relevant authority or provider page and confirm the correct entity, state, and service before acting. Pages can move or change; use the main authority website if a particular link is unavailable.'),
  ('What a review date means','Each guide displays its own review date. Dates help you understand the research context. They do not guarantee unchanged rules, fees, forms, or service terms.')],category='Research',kind='sources')
 CHECKLIST=['Describe the business activities and ownership.','Research the structure and questions for a qualified adviser.','Identify where the business will form and operate.','Check the state name and formation requirements.','Confirm the registered agent and permitted address uses.','Separate state charges, provider fees, and renewals.','Review information before submitting any filing.','Save approved documents, receipts, and agreements.','Investigate EIN, tax registrations, and licensing as relevant.','Record ongoing tasks and the person responsible.']
+
+# Review dates for source destinations refreshed in the final readiness check.
+for page in PAGES.values():
+ if set(page["sources"]) & {"tx","tx-forms","wy","rai-formation","rai-agent","rai-terms"}:
+  page["reviewed"]="2026-12-02"
+
+for slug in ["sources","disclosure"]:
+ PAGES[slug]["reviewed"]="2026-12-02"
