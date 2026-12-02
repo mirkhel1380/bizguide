@@ -35,3 +35,23 @@ if(tasks.length){const key='bizguide-checklist-v1',status=document.querySelector
 }
 const contact=document.querySelector('#contact-draft');
 if(contact)contact.addEventListener('submit',e=>{e.preventDefault();const subject=contact.elements.subject.value.trim(),message=contact.elements.message.value.trim();if(!subject||!message)return;document.querySelector('#email-preview').textContent='To: contact@bizguide.website\nSubject: '+subject+'\n\n'+message;document.querySelector('#open-email').href='mailto:contact@bizguide.website?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);document.querySelector('#email-dialog').showModal()});
+
+// A single slow orbit, with icon emphasis determined by the dot's actual position.
+const orbit=document.querySelector('[data-hero-orbit]');
+if(orbit){
+ const dot=orbit.querySelector('[data-orbit-dot]'),cards=[...orbit.querySelectorAll('[data-orbit-card]')],motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let frame=0,visible=true,active=null;const started=performance.now();
+ function paintOrbit(phase){
+  const angle=phase*Math.PI*2-Math.PI/2,x=450+215*Math.cos(angle),y=365+210*Math.sin(angle);
+  dot.setAttribute('transform',`translate(${x.toFixed(3)} ${y.toFixed(3)})`);
+  const box=orbit.getBoundingClientRect(),px=box.left+x/900*box.width,py=box.top+y/650*box.height;
+  let next=null,distance=Infinity;
+  for(const card of cards){const r=card.getBoundingClientRect();if(px>=r.left-3&&px<=r.right+3&&py>=r.top-3&&py<=r.bottom+3){const delta=(px-r.left-r.width/2)**2+(py-r.top-r.height/2)**2;if(delta<distance){next=card;distance=delta}}}
+  if(next!==active){if(active)active.removeAttribute('data-active');if(next)next.dataset.active='true';active=next}
+ }
+ function animateOrbit(now){paintOrbit(((now-started)%14400)/14400);frame=requestAnimationFrame(animateOrbit)}
+ function syncOrbit(){cancelAnimationFrame(frame);frame=0;if(motion.matches){paintOrbit(0)}else if(visible&&!document.hidden){frame=requestAnimationFrame(animateOrbit)}}
+ motion.addEventListener('change',syncOrbit);document.addEventListener('visibilitychange',syncOrbit);
+ new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncOrbit()},{threshold:0}).observe(orbit);
+ syncOrbit();
+}
